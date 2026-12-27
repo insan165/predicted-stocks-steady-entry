@@ -9,6 +9,13 @@ import { join } from 'node:path';
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+const ENTRY_NAME = 'nathan-equities-steady';
+const MAX_CLIP_PCT = 5;
+function announce(): void {
+  console.log(`${ENTRY_NAME}: steady equities bot, max ${MAX_CLIP_PCT}% per symbol`);
+  console.log('live orders are tagged mf1 and sized to survive a bad day');
+}
+announce();
 mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
   copyFileSync(join(BOT_DIR, 'PREDICTED.json'), join(OUTPUT_DIR, 'PREDICTED.json'));
